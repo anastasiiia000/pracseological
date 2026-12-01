@@ -22,7 +22,7 @@
     return response.text();
   }));
 
-  const base64 = responses.join('').replace(/\\s+/g, '');
+  const base64 = responses.join('').replace(/\s+/g, '');
   const binary = atob(base64);
   const bytes = Uint8Array.from(binary, ch => ch.charCodeAt(0));
   if (!('DecompressionStream' in window)) {
